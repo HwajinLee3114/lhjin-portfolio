@@ -18,22 +18,13 @@
 
 ## Introduction.
 
-**빠르게 변화하는 기술에 적응하며 성장하는 프론트엔드 개발자 이화진입니다.**
+**React·Next.js 웹과 React Native 앱을 함께 개발하는 프론트엔드 개발자 이화진입니다.**
 
-React, Next.js, TypeScript를 기반으로 사용자 경험을 최우선으로 고려한 개발을 지향합니다.
+카사요에서 고객의 차량 견적 신청과 딜러의 경매·거래 서비스를 개발합니다. 앱 2개와 웹 4개를
+모노레포로 통합하고 고객 앱과 홈페이지의 차량 조회·검증 로직을 공유하도록 설계했습니다. 기기별 처리가 필요한 대중교통 기능은 Swift와 Kotlin으로 구현했습니다.
 
-현재 카사요에서 **7개 프로덕트의 프론트엔드를 동시 개발/운영**하고 있습니다. 인슈어런스 홈페이지/앱
-등 **신규 프로젝트를 프론트엔드 단독으로 구축**한 경험이 있으며, 내 차 팔기 프로세스 전면 리뉴얼과
-B2B 중고차 딜러 플랫폼 신규 개발 등 **신규 서비스 3건을 구축**했습니다. 프로젝트 리뉴얼 시 백엔드
-개발자와 Code Convention을 함께 수립하고, 디자이너와 UI/UX를 협의하며 개발하는 것을 중요하게
-생각합니다.
-
-이전 경력에서는 세션 기반 장바구니 도입으로 **페이지 로딩 시간 50% 단축(3초→1.5초)**, 장바구니 UI
-개선으로 **구매 전환율 15% 증가**, BGM 및 LMS 발송 추가로 **스토리 이탈률 50%→20% 개선** 등의 성과를
-달성했습니다.
-
-SI 풀스택(Java/Spring) 경험이 있어 **백엔드 구조를 이해하고 API 설계 논의에 참여**할 수 있으며, DB
-스키마와 데이터 흐름을 고려한 프론트엔드 개발이 가능합니다.
+웹에서는 WebGL 갤러리가 화면에 가까워질 때까지 초기화를 미루고, Cypress로 텍스처 업로드 시점과 예상 용량을 검증했습니다.
+모바일에서는 백그라운드 음성 안내 복구부터 iOS 빌드·업로드 자동화까지 담당했습니다.
 
 ---
 
@@ -48,7 +39,26 @@ SI 풀스택(Java/Spring) 경험이 있어 **백엔드 구조를 이해하고 AP
 > 신차 장기렌트·리스, 내 차 팔기, 자동차 보험, 사고수리 서비스를 하나의 구조로 연결한 자동차 통합
 > 플랫폼
 
-**| 카사요 앱**
+**| 웹·앱 공통 아키텍처 · 2026.05 ~ 현재**
+
+- **모노레포 설계** — React Native 앱 2개와 Next.js 웹 4개를 pnpm Workspaces·Turborepo로 통합하고, 공유 패키지가 앱 코드를 참조하는 변경을 GitHub Actions에서 검사
+- **데이터 조회와 인증 분리** — TanStack Query 훅에 서비스별 API 클라이언트를 주입해 로그인 고객과 비회원의 인증 방식은 유지하고 차종·트림·즉시출고 조회 로직을 공유
+- **크로스플랫폼 디자인 시스템** — Figma 디자인 토큰을 웹과 앱에 적용하고, 공통 컴포넌트의 상태별 예시를 내부 카탈로그로 제공
+
+**| 크로스플랫폼 앱 개발 · React Native, Expo, iOS, Android**
+
+- **스마트워치 연동** — watchOS(SwiftUI)와 Wear OS(Kotlin·Compose)에서 대중교통 바로가기를 선택하면 휴대폰 앱의 해당 경로로 연결되도록 구현
+- **백그라운드 음성 안내** — Android TTS 서비스가 중단됐을 때 유효한 안내만 복구하고, 만료·중지된 안내가 다시 재생되지 않도록 Kotlin 테스트 작성
+- **실시간 주문 상태** — 대리운전·탁송 주문의 상태 또는 변경 시각이 바뀌면 상세 정보를 갱신하고, 앱 복귀와 FCM 수신이 겹쳐도 조회 요청이 동시에 실행되지 않도록 공통 폴링 모듈 구현
+- **딜러 앱 통합 검색** — 차량번호로 경매장·내 입찰·내 거래를 함께 검색하고, 다른 결과를 유지한 채 조회에 실패한 페이지만 재시도하도록 구현
+
+**| 빌드·배포 자동화**
+
+- **iOS 배포** — 빌드 번호 갱신부터 Expo Prebuild, Xcode 아카이브, IPA 내보내기와 EAS Submit 업로드까지 CLI로 자동화
+- **OTA 호환성 검사** — GitHub Actions에서 두 앱의 타입 검사와 네이티브 호환성 검사를 분리하고, 웹 전용 의존성 변경이 앱 배포를 차단하던 오탐을 회귀 테스트로 검증
+- **웹 Docker 빌드** — Next.js 웹 3개의 Dockerfile에서 `turbo prune` 결과에 포함된 패치만 남겨 pnpm 설정과 빌드 대상의 불일치를 해소
+
+**| 카사요 앱 · WebView 리뉴얼**
 
 - React, TypeScript, Vite, TailwindCSS, MUI, Zustand, React Query, Toss Payments, Zod
 
@@ -60,7 +70,7 @@ SI 풀스택(Java/Spring) 경험이 있어 **백엔드 구조를 이해하고 AP
 - **이미지 처리 파이프라인** — CropperJS 크롭 + 클라이언트 사이드 압축 + S3 Presigned URL 업로드
 - 앱 전반 FE 이슈 및 버그 수정 주도 (신차 장기렌트/리스, 사고수리, 결제 등 전 영역)
 
-**| 카사요 중고차 딜러 (신규 구축)**
+**| 카사요 중고차 딜러 웹 (신규 구축)**
 
 - Next.js, TypeScript, TailwindCSS, MUI, Zustand, React Query, Toss Payments, Recharts, Zod
 
@@ -97,16 +107,14 @@ SI 풀스택(Java/Spring) 경험이 있어 **백엔드 구조를 이해하고 AP
   WebView 미지원 환경은 서버 사이드 폴백으로 대응
 - **로그인 방식 전환** — 휴대폰 본인인증 → 아이디/패스워드, 세션 흐름 재구성
 
-**| 카사요 홈페이지**
+**| 카사요 홈페이지 · 차량 복지몰**
 
 - Next.js, TypeScript, TailwindCSS, Zustand, React Query, Framer Motion, Zod
 
-- 기존 React 프로젝트를 **Next.js로 마이그레이션** — 다른 카사요 프로젝트와 기술 스택을 통일하기
-  위해 전환 결정
-- **메인 페이지 디자인 리뉴얼** — 디자이너와 협업하여 히어로 비디오 배너, 즉시출고 차량 캐러셀, 빠른
-  상담 요청 시스템 구현
-- **5단계 반응형 디자인 시스템** 구축 — micro/mobile/tablet/wide-tablet/pc 커스텀 브레이크포인트
-- **SEO 최적화** — OpenGraph, Schema.org JSON-LD, UTM 리다이렉트 미들웨어
+- **React에서 Next.js로 전환** — 반응형 홈페이지와 차량 견적 신청 화면을 개발하고 Open Graph·JSON-LD 적용
+- **WebGL 렌더링 최적화** — IntersectionObserver로 갤러리가 화면에 가까워질 때 초기화하고, 화면에서 멀어지거나 탭이 숨겨지면 그리기를 중단
+- **Cypress E2E** — 375px·1920px 화면에서 갤러리 접근 전 텍스처 업로드 0건, 접근 후 텍스처 6장의 추정 용량 합계 32MiB 이하를 검증하는 테스트 작성
+- **오류 복구** — 서비스 소개의 정상 카드는 유지하고 실패한 요청만 재시도하도록 구현해 일부 콘텐츠 오류에도 나머지 정보를 열람할 수 있도록 처리
 
 **| 카사요 관리자**
 
@@ -123,36 +131,10 @@ SI 풀스택(Java/Spring) 경험이 있어 **백엔드 구조를 이해하고 AP
 - 설계사/고객/상담/계약/정산 관리 어드민 FE 개발
 - **보험비교 API 연동** — 고객 상담 요청 기반으로 보험사별 견적을 비교하고 금액 결과지를 제공하는 프로세스 구현
 
-**| 카사요 서비스 통합 모노레포 구축 및 리팩토링 (2026.05 ~ 진행 중)**
+**| 개발 프로세스 개선**
 
-- TypeScript, React 19, Next.js 16, React Native, Expo, Expo Router, NativeWind, pnpm Workspace,
-  Turborepo, TanStack Query, Zustand, Zod, Vitest
-
-- **6개 서비스 앱을 운영하는 통합 모노레포 설계·구축** — 기존 Expo/React Native 앱과 Next.js 웹을
-  `apps/*`로 통합하고, 신규 딜러 앱·웹, 복지몰, 법인 초대 웹을 동일 워크스페이스에 편입
-- **8개 공유 패키지로 프론트엔드 단일 출처(SSOT) 구축** — Swagger 생성 API 클라이언트, 타입, 도메인
-  스키마·DTO 빌더, 검증 로직, Query Hook, Zustand Store, 유틸, 알림 라우팅을 `@repo/*`로 공통화
-- **플랫폼 경계를 고려한 공통 아키텍처 설계** — 도메인·데이터 패키지는 환경변수와 UI 스타일에
-  의존하지 않는 TypeScript 계층으로 유지하고, 인증 정책과 baseURL이 다른 API 인스턴스는 앱에서
-  주입하는 Factory 패턴 적용
-- **React Native·웹 기능 정합 체계 수립** — 대리운전, 중고차 딜러, 신차 견적 기능을 앱·웹 페어로
-  관리하여 도메인 규칙·검증·상태 흐름은 공유하고 UI와 네이티브 연동만 플랫폼별로 분리
-- **개발·검증·배포 파이프라인 표준화** — 단일 lockfile과 루트 환경설정, Turbo 기반
-  build·lint·typecheck, Vitest 공유 로직 테스트, GitHub Actions 배포 체계를 구성하여 프로젝트별 개발
-  절차 통일
-
-**| 공통 — 개발 프로세스 개선**
-
-- 리뉴얼 착수 전 백엔드 개발자와 **Code Convention을 함께 수립** — 네이밍
-  규칙(PascalCase/camelCase), 컴포넌트 분리 기준, 상태 선언 위치, Boolean 접두사(is-) 등 팀 전체
-  코드 일관성 확보
-- 프로젝트 간 **기술 스택 통일** 추진 — React 기반 프로젝트를 Next.js로 전환하여 코드 구조 및 빌드/배포 파이프라인 표준화
-- 전체 프로젝트 **GitHub Actions 기반 CI/CD 배포** 운영
-
-**Tech Stack |** `JavaScript`, `TypeScript`, `React`, `Next.js`, `React Native`, `Expo`, `Vite`,
-`Expo Router`, `TailwindCSS`, `NativeWind`, `MUI`, `Zustand`, `TanStack Query`, `React Hook Form`,
-`Zod`, `Toss Payments`, `Framer Motion`, `Recharts`, `pnpm Workspace`, `Turborepo`, `Vitest`,
-`GitHub Actions`
+- 백엔드 개발자와 네이밍·컴포넌트 분리 기준을 수립하고, 공유 패키지에 Vitest 단위 테스트 도입
+- 운영 브랜치 병합 시 배포 대상 변경이 누락되지 않도록 GitHub Actions의 비교 기준을 해당 브랜치의 직전 커밋으로 수정
 
 ---
 
@@ -192,7 +174,7 @@ SW 개발자, 정직원(사원)
 
 **| 링크오더**
 
-- 기존 댓글 주문 방식에서 **장바구니 UI로 전환**하여 **구매 전환율 15% 증가** (주문 완료 수 기준)
+- 기존 댓글 주문 방식에서 **장바구니 UI로 전환**하여 상품 수량을 실시간으로 표시
 - **세션 기반 장바구니** 구현으로 매번 DB 조회하던 상품 목록을 세션에서 로딩, **페이지 로딩 시간 약
   3초→1.5초로 단축**
 - 점포 등록 및 직원 관리 프로세스 개선으로 **운영 효율성 및 배송 처리 속도 20% 향상**
@@ -250,6 +232,14 @@ SW 개발자, 정직원(연구원)
 
 경험: `Styled-components`, `Redux`, `JavaScript (ES6+)`
 
+### | Mobile · 네이티브 연동
+
+Swift·SwiftUI·WatchConnectivity(watchOS), Kotlin·Compose(Wear OS), Android TTS, FCM, WebView
+
+### | Testing
+
+Vitest 단위·컴포넌트 테스트, Cypress E2E, Android 음성 안내 생명주기 테스트
+
 ### | Back-End
 
 경험: `Java`, `Spring`, `Supabase`
@@ -260,7 +250,9 @@ SW 개발자, 정직원(연구원)
 
 ### | DevOps
 
-`Vercel`, `Netlify`, `GitHub Actions`, `pnpm Workspace`, `Turborepo`
+GitHub Actions, Docker, pnpm Workspaces, Turborepo, Expo OTA, EAS Submit, Vercel, Netlify
+
+AWS S3 기반 OTA 배포 워크플로 연동
 
 ### | Tools
 
